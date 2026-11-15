@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>寸照精压 · 公考/教资/签证精准卡 KB 证件照</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    html { touch-action: manipulation; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #F4F6FA;
+      color: #0F172A;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+  </style>
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <header id="appHeader" class="app-header">
+      <div class="brand-row">
+        <div class="brand-title-wrap">
+          <div class="brand-badge-row">
+            <span class="pill pill-privacy">纯本地计算 · 0 上传</span>
+            <span class="pill pill-free">免费无套路 · 无订阅</span>
+          </div>
+          <h1 class="app-title">寸照精压</h1>
+          <p class="app-subtitle">国考 15–28KB 死线精准命中 · 教资 / 四六级 / 签证智能换底</p>
+        </div>
+        <button id="followBtn" type="button" class="btn-follow is-hidden">+ 关注作者</button>
+      </div>
+    </header>
+
+    <main class="main-scroll">
+      <!-- 1. 规格选择 -->
+      <section class="card">
+        <div class="card-head">
+          <span class="step-num">1</span>
+          <h2 class="card-title">选择报考 / 证件照规格</h2>
+          <span id="specActiveBadge" class="spec-active-badge">295×413 · 15–28 KB</span>
+        </div>
+
+        <div id="presetGrid" class="preset-grid" role="tablist" aria-label="证件照规格预设"></div>
+        <p id="specHint" class="spec-hint"></p>
+
+        <div id="customSpecPanel" class="custom-panel is-hidden">
+          <div class="custom-grid">
+            <label class="field">
+              <span class="field-label">宽 (px)</span>
+              <input id="customW" class="field-input" type="number" min="60" max="2400" value="295" />
+            </label>
+            <label class="field">
+              <span class="field-label">高 (px)</span>
+              <input id="customH" class="field-input" type="number" min="60" max="2400" value="413" />
+            </label>
+            <label class="field">
+              <span class="field-label">最小 (KB)</span>
+              <input id="customMinKB" class="field-input" type="number" min="1" max="2048" step="1" value="15" />
+            </label>
+            <label class="field">
+              <span class="field-label">最大 (KB)</span>
+              <input id="customMaxKB" class="field-input" type="number" min="2" max="4096" step="1" value="50" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 构图与智能换底 -->
+      <section class="card">
+        <div class="card-head">
+          <span class="step-num">2</span>
+          <h2 class="card-title">拖拽构图 · 纯前端智能换底</h2>
+          <button id="toggleGuidesBtn" type="button" class="btn-chip is-active">对齐线: 开</button>
+        </div>
+
+        <div class="stage-outer">
+          <div id="cropStage" class="crop-stage">
+            <div id="cropSizer" class="crop-sizer">
+              <canvas id="previewCanvas" class="preview-canvas"></canvas>
+              <div id="guideOverlay" class="guide-overlay" aria-hidden="true">
+                <div class="guide-line guide-top">
+                  <span class="guide-tag">头顶留白 10%</span>
+                </div>
+                <div class="guide-line guide-eye">
+                  <span class="guide-tag">眼部黄金线</span>
+                </div>
+                <div class="guide-line guide-chin">
+                  <span class="guide-tag">下巴对齐线</span>
+                </div>
+                <div class="guide-axis-v"></div>
+              </div>
+              <span id="sampleBadge" class="sample-badge">示例人像 · 请导入您的照片</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="import-row">
+          <label class="btn btn-primary file-picker-label" for="photoFileInput">
+            <span>选择照片 / 拍照</span>
+          </label>
+          <input id="photoFileInput" class="sr-file-input" type="file" accept="image/*" />
+          <button id="useSampleBtn" type="button" class="btn btn-ghost is-hidden">还原示例</button>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-row">
+            <span class="control-label">缩放构图</span>
+            <input id="zoomRange" class="range-input" type="range" min="0.6" max="3.0" step="0.02" value="1.0" />
+            <span id="zoomValue" class="control-val">1.00x</span>
+          </div>
+          <div class="tool-actions">
+            <button id="rotateLeftBtn" type="button" class="btn btn-mini">左转 90°</button>
+            <button id="rotateRightBtn" type="button" class="btn btn-mini">右转 90°</button>
+            <button id="resetCropBtn" type="button" class="btn btn-mini">居中复位</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="bg-head">
+            <span class="control-label">边缘色距换底</span>
+            <span class="control-tip">仅替换外缘背景，不糊人脸衣领</span>
+          </div>
+          <div id="bgSwatchRow" class="bg-swatch-row"></div>
+
+          <div id="mattingControls" class="matting-controls is-hidden">
+            <div class="slider-row">
+              <span class="control-label">背景容差</span>
+              <input id="toleranceRange" class="range-input" type="range" min="10" max="76" step="1" value="34" />
+              <span id="toleranceValue" class="control-val">34</span>
+            </div>
+            <div class="slider-row">
+              <span class="control-label">边缘羽化</span>
+              <input id="featherRange" class="range-input" type="range" min="0" max="3.0" step="0.2" value="1.4" />
+              <span id="featherValue" class="control-val">1.4</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 生成精准卡 KB 寸照 & 6 寸冲印排版 -->
+      <section class="card">
+        <div class="card-head">
+          <span class="step-num">3</span>
+          <h2 class="card-title">精准卡字节导出 · 冲印排版</h2>
+        </div>
+
+        <button id="exportBtn" type="button" class="btn btn-success btn-block">
+          生成合规寸照（精准卡 KB）
+        </button>
+
+        <div id="resultBox" class="result-box is-hidden">
+          <div id="receiptBanner" class="receipt-banner is-pass">
+            体检合格 · 严丝合缝命中目标字节区间
+          </div>
+
+          <div class="result-body">
+            <div class="result-thumb-wrap">
+              <img id="resultImg" class="result-img" alt="合规证件照成品" />
+            </div>
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-k">输出尺寸</span>
+                <strong id="metricDim" class="metric-v">-</strong>
+              </div>
+              <div class="metric-item">
+                <span class="metric-k">精确体积</span>
+                <strong id="metricKB" class="metric-v">-</strong>
+              </div>
+              <div class="metric-item">
+                <span class="metric-k">目标区间</span>
+                <strong id="metricTarget" class="metric-v">-</strong>
+              </div>
+              <div class="metric-item">
+                <span class="metric-k">压缩引擎</span>
+                <strong id="metricMethod" class="metric-v">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <p id="saveHintText" class="save-hint">提示：点击下方按钮可直接写入系统相册；若在普通浏览器打开，可长按上方成品图保存。</p>
+
+          <div class="result-actions">
+            <button id="saveSingleBtn" type="button" class="btn btn-primary btn-block">保存标准寸照到相册</button>
+            <button id="genSheetBtn" type="button" class="btn btn-outline btn-block">生成 6 寸冲印 8 连排版（打印仅 ¥1–2）</button>
+          </div>
+
+          <div id="sheetBox" class="sheet-box is-hidden">
+            <div class="sheet-head">
+              <strong id="sheetTitle" class="sheet-title">6 寸冲印相纸排版 (1800×1200 px)</strong>
+              <span class="sheet-sub">去打印店选「6寸(4R)满幅无缩放」洗出</span>
+            </div>
+            <img id="sheetImg" class="sheet-img" alt="6寸冲印多连排版图" />
+            <button id="saveSheetBtn" type="button" class="btn btn-primary btn-block">保存 6 寸排版图到相册</button>
+          </div>
+
+          <div id="xhsShareRow" class="xhs-share-row is-hidden">
+            <button id="postNoteBtn" type="button" class="btn btn-coral">晒出寸照避坑攻略卡</button>
+            <button id="shareToolBtn" type="button" class="btn btn-ghost is-hidden">分享给备考搭子</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>所有裁剪、换底与字节二分压缩均在本地浏览器/容器内完成，绝不上传原图至任何服务器。</p>
+    </footer>
+
+    <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./assets/kb-engine.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

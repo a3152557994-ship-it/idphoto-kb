@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>寸照精压 — 公考/教资/四六级/美签证件照裁剪与精准卡 KB 压缩器（纯本地零上传）</title>
+  <meta name="description" content="免费无套路、100% 浏览器本地处理的证件照工具：精准命中标准一寸 295×413、国考/省考 15–28KB 死线、教资 ≤150KB、四六级 ≤19KB、美签 600×600，支持边缘色距智能换底与 6 寸冲印 8 连排版（¥9.9 永久买断去水印，拒绝 ¥49/周自动扣费）。" />
+  <meta name="keywords" content="国考证件照压缩,公务员照片10到30KB,教师资格证照片295x413,四六级照片小于19KB,纯前端证件照换底,6寸证件照8连排打印,寸照精压" />
+  <link rel="canonical" href="https://a3152557994-ship-it.github.io/idphoto-kb/" />
+  <link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="寸照精压 — 公考/教资/签证寸照精准卡 KB 工具（纯本地不传图）" />
+  <meta property="og:description" content="单张裁剪、边缘色距换底与精准卡字节永久免费。支持国考 15–28KB 严审区命中与 6 寸相纸 8 连排版。" />
+  <meta property="og:url" content="https://a3152557994-ship-it.github.io/idphoto-kb/" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "寸照精压 (idphoto-kb)",
+    "applicationCategory": "PhotographyApplication",
+    "operatingSystem": "Web, iOS, Android, macOS, Windows",
+    "url": "https://a3152557994-ship-it.github.io/idphoto-kb/",
+    "description": "100% 纯前端本地处理的公考/教资/四六级/签证证件照裁剪、智能换底、精准卡 KB 压缩与 6 寸相纸 8 连排版工具。无任何云端上传，无包周自动扣费。",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "标准单张证件照裁剪、换底与精准卡 KB 导出",
+        "price": "0",
+        "priceCurrency": "CNY"
+      },
+      {
+        "@type": "Offer",
+        "name": "Pro 永久买断（无水印 6 寸 8 连排打印原图 + 全考期多规格一键导出）",
+        "price": "9.9",
+        "priceCurrency": "CNY"
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "国考/省考报名照片要求「大于10KB且小于30KB」，如何避免过小或过大被退回？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "寸照精压预设「国考/省考严审档」，像素锁定 295×413px，并将目标体积严格控制在 15–28 KB 之间。系统先对 JPEG 质量在 0.12–0.96 做二分查找；若纯白底图像字节低于 15 KB，则自动注入肉眼不可见的轻量微粒增熵或标准段对齐；若超过 28 KB 则进行抗锯齿重采样回扩，确保严格落入审核区间。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "照片会上传到服务器吗？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不会。所有裁剪、边缘色距换底、二分压缩与 6 寸相纸拼版 100% 在您本机的浏览器 Canvas 内存中完成，页面不上传任何用户人像照片。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "免费版和 ¥9.9 永久买断版有什么区别？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "单张标准寸照裁剪、智能换底与精准卡 KB 下载完全免费不限次数。¥9.9 永久买断（非包周自动续费）用于解锁无水印 6 寸冲印相纸 8 连排高清原图（拿去打印店花 1-2 元即可冲印 8 张，替代照相馆 ¥35）以及一键导出全考期多规格组合包。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="page-wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div class="badge-group">
+          <span class="pill pill-green">100% 本地算力 · 零上传隐私保护</span>
+          <span class="pill pill-blue">单张永久免费 · 无包周自动扣费陷阱</span>
+        </div>
+        <button id="openUnlockTopBtn" type="button" class="btn-pro-badge">解锁 6 寸无水印原图 ¥9.9 买断</button>
+      </div>
+      <h1>寸照精压 <span>IDPhoto KB</span></h1>
+      <p class="hero-lead">专为国考/省考、教师资格证、四六级与美签打造的<strong>零传图、精准卡字节</strong>证件照工作台。精确命中 <code>15–28 KB</code> 审核死线，外边缘色距换底不糊五官，免费生成 6 寸 8 连排样张。</p>
+    </header>
+
+    <main class="studio-grid">
+      <!-- 左栏：构图裁剪 & 换底工作台 -->
+      <section class="panel panel-editor">
+        <div class="panel-head">
+          <span class="step-dot">1</span>
+          <h2>导入人像 · 对齐构图与智能换底</h2>
+          <button id="toggleGuidesBtn" type="button" class="chip-btn is-active">辅助线：开</button>
+        </div>
+
+        <div class="editor-stage-wrap">
+          <div id="cropStage" class="crop-stage">
+            <div id="cropSizer" class="crop-sizer">
+              <canvas id="previewCanvas" class="preview-canvas"></canvas>
+              <div id="guideOverlay" class="guide-overlay" aria-hidden="true">
+                <div class="guide-line guide-top"><span class="guide-tag">头顶留白 10%</span></div>
+                <div class="guide-line guide-eye"><span class="guide-tag">眼部黄金线</span></div>
+                <div class="guide-line guide-chin"><span class="guide-tag">下巴对齐线</span></div>
+                <div class="guide-axis-v"></div>
+              </div>
+              <span id="sampleBadge" class="sample-badge">示例人像 · 导入您的照片即可实测</span>
+            </div>
+          </div>
+
+          <div class="editor-controls">
+            <div class="import-actions">
+              <label class="btn btn-primary file-picker-label" for="photoFileInput">
+                选择本地照片 / 拍照
+              </label>
+              <input id="photoFileInput" class="sr-file-input" type="file" accept="image/*" />
+              <button id="useSampleBtn" type="button" class="btn btn-ghost is-hidden">还原示例</button>
+            </div>
+
+            <div class="control-block">
+              <div class="slider-row">
+                <span class="ctrl-label">缩放构图</span>
+                <input id="zoomRange" class="range-input" type="range" min="0.6" max="3.0" step="0.02" value="1.0" />
+                <span id="zoomValue" class="ctrl-val">1.00x</span>
+              </div>
+              <div class="mini-btn-row">
+                <button id="rotateLeftBtn" type="button" class="btn btn-mini">左转 90°</button>
+                <button id="rotateRightBtn" type="button" class="btn btn-mini">右转 90°</button>
+                <button id="resetCropBtn" type="button" class="btn btn-mini">居中复位</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="block-head">
+                <span class="ctrl-label">纯前端边缘色距换底</span>
+                <span class="ctrl-note">外缘连通防穿洞 · 保留人脸发丝锐度</span>
+              </div>
+              <div id="bgSwatchRow" class="bg-swatch-row"></div>
+              <div id="mattingControls" class="matting-box is-hidden">
+                <div class="slider-row">
+                  <span class="ctrl-label">背景容差</span>
+                  <input id="toleranceRange" class="range-input" type="range" min="10" max="76" step="1" value="34" />
+                  <span id="toleranceValue" class="ctrl-val">34</span>
+                </div>
+                <div class="slider-row">
+                  <span class="ctrl-label">边缘羽化</span>
+                  <input id="featherRange" class="range-input" type="range" min="0" max="3.0" step="0.2" value="1.4" />
+                  <span id="featherValue" class="ctrl-val">1.4</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右栏：规格预设 & 精准卡 KB 导出 & 6寸排版变现 -->
+      <section class="panel panel-export">
+        <div class="panel-head">
+          <span class="step-dot">2</span>
+          <h2>报考规格 &amp; 精准卡字节导出</h2>
+          <span id="specActiveBadge" class="spec-badge">295×413 · 15–28 KB</span>
+        </div>
+
+        <div id="presetGrid" class="preset-grid"></div>
+        <p id="specHint" class="spec-hint"></p>
+
+        <div id="customSpecPanel" class="custom-panel is-hidden">
+          <div class="custom-grid">
+            <label class="field">
+              <span>宽 (px)</span>
+              <input id="customW" type="number" min="60" max="2400" value="295" />
+            </label>
+            <label class="field">
+              <span>高 (px)</span>
+              <input id="customH" type="number" min="60" max="2400" value="413" />
+            </label>
+            <label class="field">
+              <span>最小 (KB)</span>
+              <input id="customMinKB" type="number" min="1" max="2048" step="1" value="15" />
+            </label>
+            <label class="field">
+              <span>最大 (KB)</span>
+              <input id="customMaxKB" type="number" min="2" max="4096" step="1" value="50" />
+            </label>
+          </div>
+        </div>
+
+        <div class="cta-stack">
+          <button id="exportBtn" type="button" class="btn btn-success btn-block btn-lg">
+            生成并体检单张合规寸照（免费）
+          </button>
+        </div>
+
+        <div id="resultBox" class="result-box is-hidden">
+          <div id="receiptBanner" class="receipt-banner is-pass"></div>
+
+          <div class="result-flex">
+            <img id="resultImg" class="result-img" alt="合规寸照导出预览" />
+            <div class="metrics-grid">
+              <div class="metric">
+                <span>输出像素</span>
+                <strong id="metricDim">-</strong>
+              </div>
+              <div class="metric">
+                <span>精确大小</span>
+                <strong id="metricKB">-</strong>
+              </div>
+              <div class="metric">
+                <span>审核区间</span>
+                <strong id="metricTarget">-</strong>
+              </div>
+              <div class="metric">
+                <span>压缩策略</span>
+                <strong id="metricMethod">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="download-actions">
+            <button id="downloadSingleBtn" type="button" class="btn btn-primary btn-block">
+              下载标准合规寸照 (.jpg)
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 寸冲印排版 + 考期批量 Pro 模块 -->
+        <div class="pro-hook-card">
+          <div class="pro-hook-head">
+            <div>
+              <h3>6 寸相纸 8 连排 + 全考期批量导出</h3>
+              <p>去打印店只花 ¥1–2 洗出 8 张实体寸照，替代照相馆 ¥35 排版费</p>
+            </div>
+            <span id="proStatusTag" class="pro-tag">免费预览样张</span>
+          </div>
+
+          <div class="pro-btn-row">
+            <button id="genSheetBtn" type="button" class="btn btn-outline">预览 6 寸 8 连排</button>
+            <button id="batchExamBtn" type="button" class="btn btn-outline">考期 4 规格一键包</button>
+          </div>
+
+          <div id="sheetBox" class="sheet-box is-hidden">
+            <p id="sheetTitle" class="sheet-caption"></p>
+            <img id="sheetImg" class="sheet-img" alt="6寸冲印相纸排版图" />
+            <button id="downloadSheetBtn" type="button" class="btn btn-primary btn-block">
+              下载无水印 6 寸打印原图（¥9.9 永久买断）
+            </button>
+          </div>
+
+          <div id="batchBox" class="batch-box is-hidden">
+            <p class="sheet-caption">一次构图同步生成：国考 (15–28KB) / 教资 (≤150KB) / 四六级 (≤19KB) / 二寸 (413×579)</p>
+            <div id="batchList" class="batch-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 竞品痛点对比 & SEO FAQ -->
+    <section class="info-section">
+      <h2>为什么 3 万+ 考生吐槽商业证件照 App，转用纯本地工具？</h2>
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3>商业证件照 App 常见套路</h3>
+          <ul>
+            <li>诱导开通「3 天试用 → 包周 ¥49 自动扣费」，年扣高达 ¥2,548</li>
+            <li>强迫手机号登录并把原图上传到远程服务器，存在人脸隐私外泄风险</li>
+            <li>一键换底强行磨皮导致五官发糊、发丝啃出白边或蓝衣服被误扣</li>
+            <li>国考要求「>10KB 且 <30KB」，固定压缩常出现 8KB 太小或 38KB 太大</li>
+          </ul>
+        </div>
+        <div class="compare-card is-highlight">
+          <h3>寸照精压 IDPhoto KB</h3>
+          <ul>
+            <li><strong>单张永久免费</strong>：裁剪、换底、精准卡 KB 下载不限次，绝无包周扣费</li>
+            <li><strong>100% 本地闭环</strong>：Canvas 内存实时计算，断网也能正常使用</li>
+            <li><strong>外缘连通防穿洞</strong>：红mean色距 + 边界去色溢，人脸衣领 100% 原图锐度</li>
+            <li><strong>¥9.9 一次买断排版</strong>：6 寸 8 连排去打印店洗只要 ¥1–2，用一次回本 3.5 倍</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section">
+      <h2>常见问题 (FAQ)</h2>
+      <div class="faq-list">
+        <details open>
+          <summary>国考 / 省考报名照片要求「>10KB 且 <30KB」，如何确保一次过审？</summary>
+          <p>选择顶部的「国考 / 省考严审」预设即可：像素自动锁定 <code>295×413 px</code>，字节范围锁定 <code>15–28 KB</code>（上下均预留安全余量，同时满足 1024 与 1000 进制审核）。系统先二分搜索最高画质 JPEG；若白底极简照片仍不足 15 KB，则自动微调增熵或写入标准 JPEG 段对齐到区间中位。</p>
+        </details>
+        <details>
+          <summary>6 寸冲印 8 连排版怎么拿去打印店不花冤枉钱？</summary>
+          <p>导出的排版图严格按 <code>1800×1200 px（300 DPI · 4×6 英寸）</code> 物理等比排布并附带四角裁切线。直接发给淘宝冲印、照相馆自助机或街边打印店，交代选「6 寸相纸（4R）满幅打印、不要自动缩放」，即可用 ¥1–2 洗出 8 张标准寸照。</p>
+        </details>
+        <details>
+          <summary>如何购买 ¥9.9 永久买断激活码（OPC1 离线验签）？</summary>
+          <p>点击右上角或导出按钮中的「¥9.9 买断解锁」，通过邮箱 <code>3152557994@qq.com</code> 或 <code>a3152557994@gmail.com</code> 联系下单即可获取您的专属 <code>OPC1.</code> 离线激活码。输入后浏览器本地用 Ed25519 公钥直接验签并永久记忆，不绑定设备数量、无需联网登录。</p>
+        </details>
+      </div>
+    </section>
+
+    <footer class="web-footer">
+      <p>寸照精压 IDPhoto KB · 纯浏览器本地运算，不收集、不上传任何照片数据 · 联系与授权支持：<a href="mailto:3152557994@qq.com">3152557994@qq.com</a> / <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></p>
+      <p class="footer-links"><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a> · <a href="https://github.com/a3152557994-ship-it/idphoto-kb" target="_blank" rel="noopener">GitHub 源码</a></p>
+    </footer>
+  </div>
+
+  <!-- ¥9.9 永久买断 Ed25519 激活弹窗 -->
+  <div id="paywallModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">解锁寸照精压 Pro · ¥9.9 永久买断</h3>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="price-banner">
+          <div class="price-main"><strong>¥9.9</strong><span>一次性买断 · 永久有效</span></div>
+          <p>告别商业 App ¥49/周自动续费；照相馆排版一次 ¥35，用一次即回本 3.5 倍</p>
+        </div>
+
+        <ul class="unlock-perks">
+          <li>去除 6 寸冲印 8 连排版样张水印（1800×1200 px 300DPI 原图直出）</li>
+          <li>解锁「全考期 4 规格一键批量包」（同步输出国考 / 教资 / 四六级 / 二寸）</li>
+          <li>Ed25519 离线密码学激活码，支持多浏览器与离线保存，永不失效</li>
+        </ul>
+
+        <div class="order-box">
+          <p class="order-title">1. 获取永久激活码（产品标识：<code>idphoto-kb</code>）</p>
+          <p class="order-desc">发邮件至以下任一接单邮箱备注「寸照精压 Pro」，收到后即时回复 <code>OPC1.</code> 激活码：</p>
+          <div class="email-row">
+            <code>3152557994@qq.com</code>
+            <button id="copyQqBtn" type="button" class="btn btn-mini-inline">复制 QQ 邮箱</button>
+            <a class="btn btn-mini-inline" href="mailto:3152557994@qq.com?subject=%5B%E5%AF%B8%E7%85%A7%E7%B2%BE%E5%8E%8B%20Pro%5D%20%E7%94%B3%E8%AF%B7%20%C2%A59.9%20%E6%B0%B8%E4%B9%85%E6%BF%80%E6%B4%BB%E7%A0%81%20(idphoto-kb)">邮件下单</a>
+          </div>
+          <div class="email-row">
+            <code>a3152557994@gmail.com</code>
+            <button id="copyGmailBtn" type="button" class="btn btn-mini-inline">复制 Gmail</button>
+          </div>
+        </div>
+
+        <div class="license-input-box">
+          <label for="licenseInput" class="order-title">2. 粘贴 <code>OPC1.</code> 激活码完成离线解锁</label>
+          <textarea id="licenseInput" rows="3" placeholder="OPC1.eyJ2IjoxLCJwIjoiaWRwaG90by1rYiIsLi4ufQ==...."></textarea>
+          <div id="licenseStatus" class="license-status"></div>
+          <div class="modal-actions">
+            <button id="verifyLicenseBtn" type="button" class="btn btn-primary btn-block">离线验证并永久解锁</button>
+            <button id="clearLicenseBtn" type="button" class="btn btn-ghost is-hidden">清除当前授权</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="./assets/kb-engine.js"></script>
+  <script src="./assets/license.js"></script>
+  <script src="./assets/web-app.js"></script>
+</body>
+</html>
