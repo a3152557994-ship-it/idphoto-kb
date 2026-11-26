@@ -77,8 +77,15 @@
     batchList: document.getElementById('batchList'),
     paywallModal: document.getElementById('paywallModal'),
     closeModalBtn: document.getElementById('closeModalBtn'),
+    openUnlockFooterBtn: document.getElementById('openUnlockFooterBtn'),
+    planSingleBtn: document.getElementById('planSingleBtn'),
+    planBundleBtn: document.getElementById('planBundleBtn'),
+    orderCmdText: document.getElementById('orderCmdText'),
+    copyOrderCmdBtn: document.getElementById('copyOrderCmdBtn'),
+    copyQqIdBtn: document.getElementById('copyQqIdBtn'),
     copyQqBtn: document.getElementById('copyQqBtn'),
     copyGmailBtn: document.getElementById('copyGmailBtn'),
+    fallbackMailtoLink: document.getElementById('fallbackMailtoLink'),
     licenseInput: document.getElementById('licenseInput'),
     licenseStatus: document.getElementById('licenseStatus'),
     verifyLicenseBtn: document.getElementById('verifyLicenseBtn'),
@@ -522,7 +529,41 @@
     }
   }
 
+  var modalPlan = 'single';
+  var modalOrderId = '';
+
+  function makeOrderId() {
+    var d = new Date();
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return 'IDP-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '-' + rand;
+  }
+
+  function refreshOrderCommand() {
+    if (dom.planSingleBtn) dom.planSingleBtn.classList.toggle('is-active', modalPlan === 'single');
+    if (dom.planBundleBtn) dom.planBundleBtn.classList.toggle('is-active', modalPlan === 'bundle');
+    var title = modalPlan === 'bundle'
+      ? 'OPC All-Access 全站 14 款微工具通票 (p="*")'
+      : '寸照精压 IDPhoto KB Pro 永久买断 (slug: idphoto-kb)';
+    var price = modalPlan === 'bundle' ? '¥39 / $14.99' : '¥9.9';
+    var cmd = [
+      '【OPC 订单口令】' + modalOrderId,
+      '【选购商品】' + title,
+      '【订单价格】' + price,
+      '【当前规格】' + state.spec.width + '×' + state.spec.height + 'px (' + state.spec.minKB + '–' + state.spec.maxKB + 'KB)',
+      '【发货请求】请签发对应 OPC1. 离线激活码'
+    ].join('\n');
+    if (dom.orderCmdText) dom.orderCmdText.textContent = cmd;
+    if (dom.fallbackMailtoLink) {
+      var subj = encodeURIComponent('[OPC 订单 ' + modalOrderId + '] ' + title + ' (' + price + ')');
+      var body = encodeURIComponent(cmd + '\n【接收邮箱】：');
+      dom.fallbackMailtoLink.href = 'mailto:3152557994@qq.com?cc=a3152557994@gmail.com&subject=' + subj + '&body=' + body;
+    }
+  }
+
   function openModal() {
+    modalOrderId = makeOrderId();
+    refreshOrderCommand();
     dom.paywallModal.classList.remove('is-hidden');
   }
 
@@ -535,6 +576,9 @@
     var res = await License.verifyOpcLicense(token, License.PRODUCT_ID);
     if (res.valid) {
       License.saveToken(res.token);
+      if (res.payload && res.payload.p === '*') {
+        try { localStorage.setItem('opc_global_license_v1', res.token); } catch (e) {}
+      }
       state.unlocked = true;
       state.licensePayload = res.payload;
       updateUnlockUI();
@@ -546,7 +590,7 @@
     }
     if (!silent) {
       dom.licenseStatus.className = 'license-status is-err';
-      dom.licenseStatus.textContent = '激活码无效：' + res.reason + '（请核对完整 OPC1. 编码与产品标识 idphoto-kb）';
+      dom.licenseStatus.textContent = '激活码无效：' + res.reason + '（支持 idphoto-kb 单品码或 p="*" 全站通票）';
     }
     return false;
   }
@@ -712,10 +756,39 @@
     });
 
     dom.openUnlockTopBtn.addEventListener('click', openModal);
+    if (dom.openUnlockFooterBtn) dom.openUnlockFooterBtn.addEventListener('click', openModal);
     dom.closeModalBtn.addEventListener('click', closeModal);
     dom.paywallModal.addEventListener('click', function (e) {
       if (e.target === dom.paywallModal) closeModal();
     });
+
+    if (dom.planSingleBtn) {
+      dom.planSingleBtn.addEventListener('click', function () {
+        modalPlan = 'single';
+        refreshOrderCommand();
+      });
+    }
+    if (dom.planBundleBtn) {
+      dom.planBundleBtn.addEventListener('click', function () {
+        modalPlan = 'bundle';
+        refreshOrderCommand();
+      });
+    }
+    if (dom.copyOrderCmdBtn) {
+      dom.copyOrderCmdBtn.addEventListener('click', function () {
+        var txt = dom.orderCmdText ? dom.orderCmdText.textContent : '';
+        copyText(txt, '订单口令');
+        dom.copyOrderCmdBtn.textContent = '✅ 已复制订单口令！请发给客服 3152557994';
+        setTimeout(function () {
+          dom.copyOrderCmdBtn.textContent = '📋 一键复制订单口令';
+        }, 1800);
+      });
+    }
+    if (dom.copyQqIdBtn) {
+      dom.copyQqIdBtn.addEventListener('click', function () {
+        copyText('3152557994', '客服 QQ/微信号');
+      });
+    }
 
     dom.copyQqBtn.addEventListener('click', function () {
       copyText('3152557994@qq.com', 'QQ 接单邮箱');
@@ -803,6 +876,9 @@
 
     if (License) {
       var saved = License.loadSavedToken();
+      if (!saved) {
+        try { saved = localStorage.getItem('opc_global_license_v1') || ''; } catch (e) {}
+      }
       if (saved) {
         dom.licenseInput.value = saved;
         await verifyAndApplyToken(saved, true);

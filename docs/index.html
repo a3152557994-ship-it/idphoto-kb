@@ -195,7 +195,7 @@
           <div id="receiptBanner" class="receipt-banner is-pass"></div>
 
           <div class="result-flex">
-            <img id="resultImg" class="result-img" alt="合规寸照导出预览" />
+            <img id="resultImg" class="result-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="合规寸照导出预览" />
             <div class="metrics-grid">
               <div class="metric">
                 <span>输出像素</span>
@@ -240,7 +240,7 @@
 
           <div id="sheetBox" class="sheet-box is-hidden">
             <p id="sheetTitle" class="sheet-caption"></p>
-            <img id="sheetImg" class="sheet-img" alt="6寸冲印相纸排版图" />
+            <img id="sheetImg" class="sheet-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="6寸冲印相纸排版图" />
             <button id="downloadSheetBtn" type="button" class="btn btn-primary btn-block">
               下载无水印 6 寸打印原图（¥9.9 永久买断）
             </button>
@@ -298,50 +298,59 @@
     </section>
 
     <footer class="web-footer">
-      <p>寸照精压 IDPhoto KB · 纯浏览器本地运算，不收集、不上传任何照片数据 · 联系与授权支持：<a href="mailto:3152557994@qq.com">3152557994@qq.com</a> / <a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></p>
-      <p class="footer-links"><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a> · <a href="https://github.com/a3152557994-ship-it/idphoto-kb" target="_blank" rel="noopener">GitHub 源码</a></p>
+      <p>寸照精压 IDPhoto KB · 纯浏览器本地运算，不收集、不上传任何照片数据 · 客服 QQ/微信：<code>3152557994</code> · <button id="openUnlockFooterBtn" type="button" class="btn-mini-inline">获取激活码 / 联系客服</button></p>
+      <p class="footer-links"><a href="./llms.txt">llms.txt</a> · <a href="./sitemap.xml">sitemap.xml</a> · <a href="https://a3152557994-ship-it.github.io/opc-tools/" target="_blank" rel="noopener">OPC 微工具总站</a> · <a href="https://github.com/a3152557994-ship-it/idphoto-kb" target="_blank" rel="noopener">GitHub 源码</a></p>
     </footer>
   </div>
 
-  <!-- ¥9.9 永久买断 Ed25519 激活弹窗 -->
+  <!-- 统一收银与 Ed25519 当场验签弹窗 -->
   <div id="paywallModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="modalTitle">解锁寸照精压 Pro · ¥9.9 永久买断</h3>
+        <h3 id="modalTitle">统一收银台 · 解锁寸照精压 Pro 永久买断</h3>
         <button id="closeModalBtn" type="button" class="modal-close" aria-label="关闭">×</button>
       </div>
       <div class="modal-body">
-        <div class="price-banner">
-          <div class="price-main"><strong>¥9.9</strong><span>一次性买断 · 永久有效</span></div>
-          <p>告别商业 App ¥49/周自动续费；照相馆排版一次 ¥35，用一次即回本 3.5 倍</p>
+        <div class="plan-choice-row">
+          <button type="button" class="plan-choice-btn is-active" id="planSingleBtn" data-plan="single">
+            <strong>寸照精压 Pro 单品买断</strong>
+            <span>¥9.9 永久有效 (idphoto-kb)</span>
+          </button>
+          <button type="button" class="plan-choice-btn" id="planBundleBtn" data-plan="bundle">
+            <strong>🔥 All-Access 全站 14 款通票</strong>
+            <span>¥39 / $14.99 永久买断 (p="*")</span>
+          </button>
         </div>
 
         <ul class="unlock-perks">
-          <li>去除 6 寸冲印 8 连排版样张水印（1800×1200 px 300DPI 原图直出）</li>
+          <li>去除 6 寸冲印 8 连排版样张水印（1800×1200 px 300DPI 原图直出，打印店 ¥1–2 洗 8 张）</li>
           <li>解锁「全考期 4 规格一键批量包」（同步输出国考 / 教资 / 四六级 / 二寸）</li>
-          <li>Ed25519 离线密码学激活码，支持多浏览器与离线保存，永不失效</li>
+          <li>选全站通票（¥39 / $14.99）可凭同一枚 <code>p="*"</code> 激活码通享全站 14 款工具</li>
         </ul>
 
         <div class="order-box">
-          <p class="order-title">1. 获取永久激活码（产品标识：<code>idphoto-kb</code>）</p>
-          <p class="order-desc">发邮件至以下任一接单邮箱备注「寸照精压 Pro」，收到后即时回复 <code>OPC1.</code> 激活码：</p>
+          <p class="order-title">① 一键复制订单口令（含商品、价格与专属单号）</p>
+          <pre id="orderCmdText" class="order-cmd-pre"></pre>
+          <button id="copyOrderCmdBtn" type="button" class="btn btn-primary btn-block">📋 一键复制订单口令</button>
+        </div>
+
+        <div class="order-box">
+          <p class="order-title">② 客服快速通道（粘贴发送上方口令，秒发 OPC1. 激活码）</p>
+          <p class="order-desc">客服 QQ / 微信同号：<strong style="color:#1D4ED8;font-size:13.5px;">3152557994</strong> ｜ 邮箱：<code>3152557994@qq.com</code></p>
           <div class="email-row">
-            <code>3152557994@qq.com</code>
+            <button id="copyQqIdBtn" type="button" class="btn btn-mini-inline">复制客服号 3152557994</button>
             <button id="copyQqBtn" type="button" class="btn btn-mini-inline">复制 QQ 邮箱</button>
-            <a class="btn btn-mini-inline" href="mailto:3152557994@qq.com?subject=%5B%E5%AF%B8%E7%85%A7%E7%B2%BE%E5%8E%8B%20Pro%5D%20%E7%94%B3%E8%AF%B7%20%C2%A59.9%20%E6%B0%B8%E4%B9%85%E6%BF%80%E6%B4%BB%E7%A0%81%20(idphoto-kb)">邮件下单</a>
-          </div>
-          <div class="email-row">
-            <code>a3152557994@gmail.com</code>
             <button id="copyGmailBtn" type="button" class="btn btn-mini-inline">复制 Gmail</button>
+            <a id="fallbackMailtoLink" class="btn btn-mini-inline" href="mailto:3152557994@qq.com?cc=a3152557994@gmail.com&subject=%5B%E5%AF%B8%E7%85%A7%E7%B2%BE%E5%8E%8B%20Pro%5D%20%E7%94%B3%E9%A2%86%E6%BF%80%E6%B4%BB%E7%A0%81%20(%C2%A59.9)">✉️ 备用：邮件客户端</a>
           </div>
         </div>
 
         <div class="license-input-box">
-          <label for="licenseInput" class="order-title">2. 粘贴 <code>OPC1.</code> 激活码完成离线解锁</label>
-          <textarea id="licenseInput" rows="3" placeholder="OPC1.eyJ2IjoxLCJwIjoiaWRwaG90by1rYiIsLi4ufQ==...."></textarea>
+          <label for="licenseInput" class="order-title">③ 已购 <code>OPC1.</code> 激活码？当场本地 Ed25519 验签秒解锁</label>
+          <textarea id="licenseInput" rows="2" placeholder="粘贴 OPC1.xxxx.yyyy 激活码（支持 idphoto-kb 或 p=&quot;*&quot; 全通码）..."></textarea>
           <div id="licenseStatus" class="license-status"></div>
           <div class="modal-actions">
-            <button id="verifyLicenseBtn" type="button" class="btn btn-primary btn-block">离线验证并永久解锁</button>
+            <button id="verifyLicenseBtn" type="button" class="btn btn-primary btn-block">🔑 当场验签并永久解锁</button>
             <button id="clearLicenseBtn" type="button" class="btn btn-ghost is-hidden">清除当前授权</button>
           </div>
         </div>
