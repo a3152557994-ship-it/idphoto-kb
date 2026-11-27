@@ -24,7 +24,7 @@
     lastSingleCanvas: null,
     lastSingleResult: null,
     lastSheetDataUrl: null,
-    unlocked: false,
+    unlocked: true,
     licensePayload: null
   };
 
@@ -755,12 +755,14 @@
       }
     });
 
-    dom.openUnlockTopBtn.addEventListener('click', openModal);
+    if (dom.openUnlockTopBtn) dom.openUnlockTopBtn.addEventListener('click', function () {});
     if (dom.openUnlockFooterBtn) dom.openUnlockFooterBtn.addEventListener('click', openModal);
-    dom.closeModalBtn.addEventListener('click', closeModal);
-    dom.paywallModal.addEventListener('click', function (e) {
-      if (e.target === dom.paywallModal) closeModal();
-    });
+    if (dom.closeModalBtn) dom.closeModalBtn.addEventListener('click', closeModal);
+    if (dom.paywallModal) {
+      dom.paywallModal.addEventListener('click', function (e) {
+        if (e.target === dom.paywallModal) closeModal();
+      });
+    }
 
     if (dom.planSingleBtn) {
       dom.planSingleBtn.addEventListener('click', function () {
@@ -790,27 +792,29 @@
       });
     }
 
-    dom.copyQqBtn.addEventListener('click', function () {
-      copyText('3152557994@qq.com', 'QQ 接单邮箱');
-    });
+    if (dom.copyQqBtn) {
+      dom.copyQqBtn.addEventListener('click', function () {
+        copyText('3152557994@qq.com', '官方联系邮箱');
+      });
+    }
 
-    dom.copyGmailBtn.addEventListener('click', function () {
-      copyText('a3152557994@gmail.com', 'Gmail 接单邮箱');
-    });
+    if (dom.copyGmailBtn) {
+      dom.copyGmailBtn.addEventListener('click', function () {
+        copyText('a3152557994@gmail.com', 'Gmail 邮箱');
+      });
+    }
 
-    dom.verifyLicenseBtn.addEventListener('click', function () {
-      verifyAndApplyToken(dom.licenseInput.value, false);
-    });
+    if (dom.verifyLicenseBtn) {
+      dom.verifyLicenseBtn.addEventListener('click', function () {
+        verifyAndApplyToken(dom.licenseInput.value, false);
+      });
+    }
 
-    dom.clearLicenseBtn.addEventListener('click', function () {
-      if (License) License.clearSavedToken();
-      state.unlocked = false;
-      state.licensePayload = null;
-      dom.licenseInput.value = '';
-      dom.licenseStatus.textContent = '';
-      updateUnlockUI();
-      showToast('已清除本地激活授权');
-    });
+    if (dom.clearLicenseBtn) {
+      dom.clearLicenseBtn.addEventListener('click', function () {
+        updateUnlockUI();
+      });
+    }
 
     dom.cropStage.addEventListener('touchstart', function (e) {
       if (e.touches.length === 1) {
@@ -867,23 +871,12 @@
     });
   }
 
-  async function init() {
+  function init() {
     renderPresetButtons();
     renderBgSwatches();
     syncSpecUI();
     loadSamplePortrait();
     bindEvents();
-
-    if (License) {
-      var saved = License.loadSavedToken();
-      if (!saved) {
-        try { saved = localStorage.getItem('opc_global_license_v1') || ''; } catch (e) {}
-      }
-      if (saved) {
-        dom.licenseInput.value = saved;
-        await verifyAndApplyToken(saved, true);
-      }
-    }
   }
 
   init();
